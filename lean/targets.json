@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105900-3B5F-SevenDistanceTwoColorsForClawFreeSubcubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite claw-free subcubic graph $G=(V,E)$ is $(2,2,2,2,2,2,2)$-packing colorable. Equivalently, there exists a coloring $c:V\\to\\{1,\\ldots,7\\}$ such that for every pair of distinct vertices $u,v\\in V$, if $c(u)=c(v)$, then $\\operatorname{dist}_G(u,v)>2$. The seven color classes are separately labeled and may be empty.",
+          "title": "El Zein and Mortada's Conjecture Nine on seven-color distance-two coloring of claw-free subcubic graphs",
+          "value": "The conjecture asks for a uniform bound of seven on the number of colors needed for distance-two coloring of all finite claw-free graphs of maximum degree at most three. It addresses the square chromatic number of a structurally restricted graph class."
+        },
+        "zh": {
+          "statement": "每个有限无爪次三次图 $G=(V,E)$ 都是 $(2,2,2,2,2,2,2)$-填充可染色的。等价地，存在染色函数 $c:V\\to\\{1,\\ldots,7\\}$，使得对任意两个不同顶点 $u,v\\in V$，若 $c(u)=c(v)$，则 $\\operatorname{dist}_G(u,v)>2$。七个颜色类具有各自的标签，允许空类。",
+          "title": "El Zein 与 Mortada 猜想九：无爪次三次图的七色距离二染色",
+          "value": "该猜想要求所有最大度至多三的有限无爪图都具有统一的七色距离二染色上界，研究的是一类具有结构限制的图的平方图色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, Sharpness of the Results and Open Problems, Conjecture Nine, printed page 28 of arXiv version one. Section One, pages 2 and 3, gives the terminology.",
+        "path": "README.md",
+        "prior_credit": "The conjecture was posed by Ayman El Zein and Maidoun Mortada in the cited preprint, first posted in March 2026.",
+        "revision": "7a0e521a540a5c81c7edb6f3e234f705d49973eb",
+        "sha256": "bc8ab9ccf09b4c741f1247c83882f1d38c539fb1ff1eb1e030ba37b698c953cd"
+      },
+      "state": "preparing",
+      "target_digest": "9e49558da58df8d0dd2a67436e7a9bff2cd5ed3c9f91449110bc1c4de8ca0b99"
+    }
+  }
 }
