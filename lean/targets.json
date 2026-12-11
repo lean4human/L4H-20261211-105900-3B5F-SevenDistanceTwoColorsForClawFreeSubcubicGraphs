@@ -24,6 +24,30 @@
           "value": "该猜想要求所有最大度至多三的有限无爪图都具有统一的七色距离二染色上界，研究的是一类具有结构限制的图的平方图色数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and a singleton have no distinct pair. Low-degree vertices satisfy the claw test vacuously. Infinite cross-component distance permits label reuse, and unused labels are allowed.",
+        "correspondence": {
+          "conclusion": "For every eligible graph there exists a function to seven labels, whose same-colored distinct pairs have extended graph distance strictly greater than two.",
+          "correspondence": "The degree and adjacency clauses characterize the required graph properties. Passing between indexed color classes and their vertex-color function gives the same pairwise condition in both directions.",
+          "definitions": "A simple graph has symmetric loop-free adjacency. Subcubic bounds every degree by three. Claw-free requires an adjacent pair in each triple of distinct neighbors. Each indexed color class uses threshold two.",
+          "hypotheses": "The target ranges over finite simple undirected graphs and assumes the degree bound and induced-claw exclusion for the chosen graph.",
+          "reviewer": "site-review-SDlVaUOerzWJMey22D7Qg-HLJjvRmN1yUghPW8ihRRc",
+          "scope": "The review covers the entire positive statement of Conjecture Nine, all finite graph sizes and all component patterns. The seventh and eighth conjectures use different color sequences and the seventh excludes a named graph.",
+          "source_statement": "Conjecture Nine on printed page twenty-eight asserts a seven-class packing coloring for every claw-free subcubic graph. Section One makes the graphs finite, simple and undirected."
+        },
+        "dependencies": "The sole import is Mathlib. The declaration uses finite types, decidable equality and adjacency, simple graphs, vertex degree, finite indices and extended graph distance.",
+        "domains": "Every finite vertex set has a representative in Lean’s smallest type universe up to relabeling. The color index has seven values and distance lies in the extended natural numbers.",
+        "evidence": {
+          "audit_sha256": "09257d1d5c2757bbf34062a80f2d564a97bc287e72b20183398012a37d4f5198",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b0bc47584b2badc8e4d328069708b0912d3d54a0a0fb80845167c5d57c913cc"
+        },
+        "nonvacuity": "Triangles, short paths and their disjoint unions satisfy both hypotheses. A three-vertex path exercises the distance-two restriction on its endpoints.",
+        "preparer": "site-publication-7a0e521a540a5c81c7edb6f3e234f705d49973eb",
+        "reviewer": "site-review-SDlVaUOerzWJMey22D7Qg-HLJjvRmN1yUghPW8ihRRc",
+        "source_sha256": "bc8ab9ccf09b4c741f1247c83882f1d38c539fb1ff1eb1e030ba37b698c953cd",
+        "target_digest": "9e49558da58df8d0dd2a67436e7a9bff2cd5ed3c9f91449110bc1c4de8ca0b99"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "7a0e521a540a5c81c7edb6f3e234f705d49973eb",
         "sha256": "bc8ab9ccf09b4c741f1247c83882f1d38c539fb1ff1eb1e030ba37b698c953cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e49558da58df8d0dd2a67436e7a9bff2cd5ed3c9f91449110bc1c4de8ca0b99"
     }
   }
