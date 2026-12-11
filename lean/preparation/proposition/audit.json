@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex type may be empty or a singleton, and the graph may contain isolated vertices and multiple components.",
+      "clause": "finite-simple-undirected",
+      "conclusion": "For each graph in this domain satisfying both hypotheses, the assertion asks for a coloring of the entire vertex set.",
+      "definitions": "Simple graph adjacency is symmetric and irreflexive, which gives the undirected simple graph domain of the paper.",
+      "dependencies": "Decidable equality and adjacency present the finite graph. Such instances are available for every graph in the paper’s finite domain.",
+      "hypotheses": "Finiteness and simple undirected adjacency are the ambient domain. The degree bound and the claw condition are separate hypotheses on the graph.",
+      "nonvacuity": "A path on three vertices is finite and simple and meets both graph hypotheses, so the covered class is populated.",
+      "quantifiers": "The target ranges over every finite vertex type and every simple graph on that type. A coloring can depend on the chosen graph.",
+      "scope_and_credit": "The opening sentence of Section One gives this domain for Ayman El Zein and Maidoun Mortada’s Conjecture Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree exactly three satisfies the bound. Degrees zero, one and two also satisfy it, and on an empty graph it holds vacuously.",
+      "clause": "subcubic-degree",
+      "conclusion": "The degree bound restricts the graphs for which a coloring is required. Every graph satisfying it and the claw condition is covered.",
+      "definitions": "The degree counts neighbors in the simple graph. Bounding every degree by three implements the source maximum-degree bound.",
+      "dependencies": "Mathlib simple graph degree counts neighbors, whose set is finite by the finite vertex instance.",
+      "hypotheses": "The degree inequality is a hypothesis used jointly with the prohibition of induced claws.",
+      "nonvacuity": "A triangle with one pendant vertex is claw-free and has a vertex of degree exactly three, so the upper boundary occurs.",
+      "quantifiers": "The bound applies to every vertex of the fixed graph, including vertices in components of order one.",
+      "scope_and_credit": "The definition of subcubic is on page two. Conjecture Nine applies it across the finite claw-free class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with at most two neighbors has no such triple. A degree-three vertex belonging to a triangle has an adjacent pair among its neighbors.",
+      "clause": "induced-claw",
+      "conclusion": "The coloring is required for every graph satisfying this induced-claw exclusion together with the upper degree bound.",
+      "definitions": "A claw is the induced star with three leaves. The three center edges make the leaves distinct from the center, and a leaf edge prevents the induced star.",
+      "dependencies": "The equivalence uses simple graph symmetry and irreflexivity. With the center edges fixed, the three leaf edges exhaust the remaining vertex pairs.",
+      "hypotheses": "For each choice of three distinct neighbors of a center, the hypothesis requires at least one of the three possible leaf edges.",
+      "nonvacuity": "A triangle with one pendant vertex supplies a degree-three center whose three distinct neighbors include an adjacent pair.",
+      "quantifiers": "The center and three candidate leaves are universally quantified. Each leaf is adjacent to the center and the leaves are pairwise distinct.",
+      "scope_and_credit": "The restriction is the term claw-free in Conjecture Nine. Section One explains the associated local triangle condition in cubic graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A distance of two fails the condition and a finite distance of three satisfies it. Singleton and empty fibers satisfy the pair condition vacuously.",
+      "clause": "seven-class-packing",
+      "conclusion": "The positive assertion is the existence of a coloring for which each distinct equal-colored pair has distance strictly greater than two.",
+      "definitions": "A function into seven labels represents the seven indexed classes through its fibers. Each class has a distance threshold of two.",
+      "dependencies": "Mathlib provides seven finite indices and extended graph distance. Joining pairs at distance one or two gives the equivalent square-coloring interpretation.",
+      "hypotheses": "The graph satisfies the degree and claw hypotheses. Within a tested pair, distinctness and equal color are premises of the distance implication.",
+      "nonvacuity": "A three-vertex path can use three separate labels. Its endpoints must have different labels and the other four labels may be unused.",
+      "quantifiers": "After fixing an eligible graph, one coloring is chosen for that graph. This same coloring is tested against every distinct vertex pair.",
+      "scope_and_credit": "Conjecture Nine on page twenty-eight uses seven copies of threshold two. The indexed packing definition appears on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty graph and a singleton have no distinct pair. Two isolated vertices can receive the same label because their mutual distance is infinite.",
+      "clause": "extended-distance-and-boundaries",
+      "conclusion": "A same-colored pair in one component must have shortest-path length at least three. Distinct components can reuse labels because their extended distance exceeds two.",
+      "definitions": "Within a component the extended distance is shortest-path length. Across components it takes the top value, which exceeds any finite threshold.",
+      "dependencies": "The Lean fragment uses Mathlib extended graph distance valued in extended natural numbers so comparison with two covers unreachable pairs.",
+      "hypotheses": "The premises are distinctness and equality of labels. The graph domain and the two hypotheses allow disconnected graphs and isolated vertices.",
+      "nonvacuity": "A disjoint union of one edge and an isolated vertex has adjacent and cross-component pairs, so both regimes occur in the domain.",
+      "quantifiers": "The pair test ranges over all vertices, including pairs in different components. The coloring is fixed before choosing the pair.",
+      "scope_and_credit": "Page two supplies the graph domain and strict pairwise threshold. Conjecture Nine on page twenty-eight uses these conventions for the whole class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b0bc47584b2badc8e4d328069708b0912d3d54a0a0fb80845167c5d57c913cc",
+  "repository": "lean4human/L4H-20261211-105900-3B5F-SevenDistanceTwoColorsForClawFreeSubcubicGraphs",
+  "reviewer_operation": "site-review-SDlVaUOerzWJMey22D7Qg-HLJjvRmN1yUghPW8ihRRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed Conjecture Nine on page twenty-eight supplies the full universal graph class and the seven indexed thresholds. Section One on pages two and three supplies the finite simple undirected domain, the degree bound, and the packing convention, and explains the local triangle condition in the cubic case. The frozen assumptions express induced-claw exclusion directly and the target requires the equivalent adjacent-leaf condition. The strict pairwise condition applies within each indexed class, and the frozen coloring function realizes these classes with seven labels. The paper accepts the empty set as a distance-two packing on page ten. Unreachable pairs satisfy the comparison with two under extended graph distance, allowing color reuse across components. The complete positive assertion admits graphs of smaller degree and contains neither an exceptional graph nor a saturation or local-girth hypothesis.",
+  "source_digest": "bc8ab9ccf09b4c741f1247c83882f1d38c539fb1ff1eb1e030ba37b698c953cd",
+  "target_id": "proposition"
+}
